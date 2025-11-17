@@ -1,18 +1,17 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: ${DB_URL:jdbc:mysql://localhost:3306/lms?createDatabaseIfNotExist=true}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    url: jdbc:mysql://localhost:3306/lms?createDatabaseIfNotExist=true
+    username: root
+    password: root
 
   jpa:
-    generate-ddl: true
-    show-sql: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
     properties:
       hibernate:
-        transaction:
-          jta:
-            platform: org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform
+        dialect: org.hibernate.dialect.MySQL8Dialect
 
   mvc:
     throw-exception-if-no-handler-found: true
@@ -28,7 +27,5 @@ app:
     password: ${ADMIN_PASSWORD:admin123}
     email: ${ADMIN_EMAIL:admin@gmail.com}
 
-logging:
-  level:
-    com.lms.dev: ${APP_LOG_LEVEL:DEBUG}
-    org.springframework.security: ${SECURITY_LOG_LEVEL:DEBUG}
+server:
+  port: 9090

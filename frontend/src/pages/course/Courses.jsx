@@ -41,14 +41,19 @@ function Courses() {
   }, [userId]);
 
   const filteredAndSortedCourses = useMemo(() => {
-    let filtered = courses.filter(course => {
-      const matchesSearch = course.course_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
-      
-      if (filterBy === "enrolled") return matchesSearch && enrolled.includes(course.course_id);
-      if (filterBy === "available") return matchesSearch && !enrolled.includes(course.course_id);
-      return matchesSearch;
-    });
+   let filtered = courses.filter(course => {
+     const name = (course.course_name || "").toLowerCase();
+     const instructor = (course.instructor || "").toLowerCase();
+     const search = searchTerm.toLowerCase();
+
+     const matchesSearch = name.includes(search) || instructor.includes(search);
+
+     if (filterBy === "enrolled") return matchesSearch && enrolled.includes(course.course_id);
+     if (filterBy === "available") return matchesSearch && !enrolled.includes(course.course_id);
+
+     return matchesSearch;
+   });
+
 
     filtered.sort((a, b) => {
       switch (sortBy) {
@@ -64,6 +69,7 @@ function Courses() {
           return 0;
       }
     });
+
 
     return filtered;
   }, [courses, searchTerm, sortBy, filterBy, enrolled]);

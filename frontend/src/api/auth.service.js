@@ -2,13 +2,12 @@ import { API_BASE_URL } from "./constant";
 
 async function login(email, password) {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, password }),
-    });
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+
 
     const result = await response.json();
 
@@ -48,13 +47,11 @@ async function login(email, password) {
 
 async function register(formData) {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
+   const response = await fetch(`${API_BASE_URL}/auth/register`, {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify(formData),
+   });
 
     if (response.ok) {
       return {
@@ -79,15 +76,13 @@ async function register(formData) {
 
 async function getUserDetails(email) {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/api/users/details?email=${email}`,
-      {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "Content-Type": "application/json",
-        },
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/users/details?email=${email}`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+        "Content-Type": "application/json",
+      },
+    });
+
 
     if (response.ok) {
       const data = await response.json();
@@ -113,12 +108,13 @@ async function getUserDetails(email) {
 
 async function logout() {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/auth/logout`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
-      },
-    });
+   const response = await fetch(`${API_BASE_URL}/auth/logout`, {
+     method: "POST",
+     headers: {
+       Authorization: `Bearer ${localStorage.getItem("token")}`,
+     },
+   });
+
 
     if (response.ok) {
       console.log("Backend logout successful");
